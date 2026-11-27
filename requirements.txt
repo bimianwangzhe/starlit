@@ -1,0 +1,4 @@
+Flask>=3.0,<4.0
+gunicorn>=21.2.0
+# 可选：仅在运行 scripts/build_fx.py 压缩大视频时需要
+# imageio-ffmpeg>=0.4.9

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+		<meta charset="UTF-8">  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="year_files/main.css">
+  	<!-- 这里修改标题 -->
+	<title>2024龙年快乐</title>
+ 	<script>
+  		// 这里是祝福
+ 		var bless = [
+			"点击屏幕开启背景音乐！",
+			"陪大家一起跨年了！",
+			"新的一年里，希望大家开心，快乐，健康♥",
+			"2024新年快乐"
+		]
+  		// 祝福文字修改
+ 		var blessStyle = {
+			color: "#c7f0ff", 	 // 文字颜色
+			shadowColor: "#00aeec",// 文字阴影颜色
+			fontSize: "3",		 // 文字大小
+			blod: 1  		// 文字加粗，1加粗，0不加粗
+		}
+  		// 音乐配置
+ 		var music = {
+			src: "./year_files/music.mp3",  // 音乐地址，不需要音乐，写成""
+			loop: 1,		// 音乐循环播放吗？ 1循环播放 0 只播放一遍
+			volume: 1,		// 音乐大小，默认为1，范围【0~1】，注意0~1
+		}
+  	</script>
+</head>
+
+<body onselectstart="return false">
+   <a href="https://mp.weixin.qq.com/s/oxLqXBcLCT8ij67DjkW2kw" style="position: fixed; top: 5%; right: 10px; width: 30px; height: 30px; z-index: 1000; background: #696969; border-radius: 50%; padding: 1.0px; text-align: center; color: #ddd; text-decoration: none; line-height: 30px; font-size: 11px;">制作</a>
+<a href="https://pan.quark.cn/s/3344d23e48a8" style="position: fixed; top: 20%; right: 10px; width: 30px; height: 30px; z-index: 997; background: #696969; border-radius: 50%; padding: 1.0px; text-align: center; color: #ddd; text-decoration: none; line-height: 30px; font-size: 11px;">源码</a>
+ <a href="https://drive.uc.cn/s/4819fdecb8a24" style="position: fixed; top: 15%; right: 10px; width: 30px; height: 30px; z-index: 998; background: #696969; border-radius: 50%; padding: 1.0px; text-align: center; color: #ddd; text-decoration: none; line-height: 30px; font-size: 11px;">代码</a>
+ <a href="https://pan.xunlei.com/s/VNlDcB3ABz0oNSOEv5mpSE_tA1?pwd=97rw#" style="position: fixed; top: 10%; right: 10px; width: 30px; height: 30px; z-index: 999; background: #696969; border-radius: 50%; padding: 1.0px; text-align: center; color: #ddd; text-decoration: none; line-height: 30px; font-size: 11px;">合集</a>
+<a href="https://shop1619956412.v.weidian.com/?userid=1619956412&spider_token=2720" style="position: fixed; top: 25%; right: 10px; width: 30px; height: 30px; z-index: 996; background: #696969; border-radius: 50%; padding: 1.0px; text-align: center; color: #ddd; text-decoration: none; line-height: 30px; font-size: 11px;">红包</a>
+
+	<div id="about-author">
+		<a href="./about/author.html">
+			关于作者
+		</a>
+	</div>
+	<canvas id="cas" style="background-color:rgba(0,5,24,1)" width="100%" height="100%">不支持canvas</canvas>
+	
+	<div class="city">
+		<img src="./year_files/city.png" alt="city_png">
+	</div>
+  	<img src="./year_files/moon.png" alt="" id="moon" style="visibility: hidden;">
+	<div class="content show" style="color: rgb(199, 240, 255); text-shadow: rgb(0, 174, 236) 0px 0px 10px; font-size: 3rem; font-weight: 700;">2024新年快乐</div>
+ 	<script src="./year_files/main.js"></script>
+	</body>
+</html>

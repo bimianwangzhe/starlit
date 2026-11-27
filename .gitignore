@@ -1,0 +1,22 @@
+# 运行时数据：账号、作品、上传的照片、会话密钥 —— 绝不入库
+data/
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 日志与临时
+*.log
+*.tmp
+.christmas*          # 私有项目，禁止带入本仓库

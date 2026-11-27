@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星笺 · Starlit ｜ 把想说的话，写成一整片会发光的星河</title>
+<meta name="description" content="星笺是一个免费的浪漫表白页生成平台：选一个特效，放上你们的照片和想说的话，就能生成一封专属的星光情书与链接。">
+<meta name="theme-color" content="#0b0818">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="bg"></div>
+
+<header id="hdr">
+  <div class="hleft"><span class="logo">✦</span><span class="brand">星笺<small>STARLIT</small></span></div>
+  <nav>
+    <a href="#library" data-nav="1">特效库</a>
+    <a href="#create" data-nav="2">写一封信</a>
+    <a href="javascript:;" id="myBtn">我的信</a>
+    <a href="javascript:;" id="authBtn" class="auth">登录 / 注册</a>
+  </nav>
+</header>
+
+<div id="steps">
+  <div class="step on" data-step="1"><i>1</i><span>选择特效</span></div>
+  <div class="line"></div>
+  <div class="step" data-step="2"><i>2</i><span>上传照片</span></div>
+  <div class="line"></div>
+  <div class="step" data-step="3"><i>3</i><span>导出分享</span></div>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="hero-ring"><i></i><i></i><i></i><b>✦</b></div>
+    <div class="eyebrow">A &nbsp; L E T T E R &nbsp; M A D E &nbsp; O F &nbsp; S T A R L I G H T</div>
+    <h1>把想说的话<br>写成一整片会发光的星河</h1>
+    <p>挑一个心动的特效，放上你们的照片，写下那些当面说不出口的话。<br>
+       星笺会把它变成一封只属于你们的信，和一个可以分享到任何地方的链接。</p>
+    <button class="btn solid big" id="startBtn">开 始 写 一 封 信</button>
+    <div class="hero-foot">完全免费 · 无需邮箱手机 · 看一眼星光赞助即可发布</div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section class="panel" id="library">
+    <div class="phead"><span class="no">01</span><h2>挑一片你喜欢的星光</h2>
+      <p>每一片星光都会告诉你需要准备什么。可以只选一个，也可以把好几个串成一整封信。</p></div>
+    <div class="filters">
+      <input type="search" id="q" placeholder="搜编号 / 名称 / 分类…">
+      <span class="gap"></span>
+      <span class="selcount" id="selcount">已选 0 个</span>
+      <button class="btn ghost" id="clearSel">清空</button>
+    </div>
+    <div class="chips" id="cats"></div>
+    <div class="grid" id="grid"><div class="loading">正在点亮特效库…</div></div>
+    <div class="pfoot"><button class="btn solid big" id="toStep2">下一步 · 上传照片 <span>→</span></button></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="panel hidden" id="create">
+    <div class="phead"><span class="no">02</span><h2>把你们，放进星光里</h2>
+      <p>照片会按你选的特效一页页出现；想说的话，可以让我们替你写得更好一点。</p></div>
+
+    <div id="authBox" class="card authcard">
+      <div class="tabs"><button class="tab on" data-tab="reg">取个名字</button><button class="tab" data-tab="log">我回来啦</button></div>
+      <p class="hint">不用邮箱、不用手机号，昵称和钥匙都由你自己定。</p>
+      <div class="formrow"><label>昵称</label><input id="uName" maxlength="20" placeholder="想让这封信落款成谁"></div>
+      <div class="formrow"><label>钥匙</label><input id="uPw" type="password" maxlength="64" placeholder="6 位以上，只属于你"></div>
+      <div class="formrow"><label>星光验证</label>
+        <div class="captcha"><img id="capImg" alt="算术验证" title="点一下换一题"><input id="capIn" inputmode="numeric" placeholder="答案"></div>
+        <input id="hp" class="hp" tabindex="-1" autocomplete="off" placeholder="请勿填写">
+      </div>
+      <div class="authmsg" id="authMsg"></div>
+      <button class="btn solid" id="authGo">确 认</button>
+    </div>
+
+    <div id="userBar" class="userbar hidden">✦ &nbsp; <b id="uShow"></b> &nbsp; 已就位
+      <span class="gap"></span><button class="btn ghost tiny" id="logoutBtn">换个名字</button></div>
+
+    <div class="card">
+      <h3>这封信的样子</h3>
+      <div class="formgrid">
+        <div class="formrow"><label>信的标题</label><input id="fTitle" maxlength="40" placeholder="例如：写给我们的第七个冬天"></div>
+        <div class="formrow"><label>写给谁</label><input id="fTo" maxlength="20" placeholder="TA 的名字或昵称"></div>
+        <div class="formrow"><label>你的落款</label><input id="fFrom" maxlength="20" placeholder="想署上的名字"></div>
+        <div class="formrow"><label>星光的颜色</label>
+          <div class="themes" id="themes">
+            <button class="th on" data-t="aurora" style="--a:#231a45;--b:#e9c98f" title="极光紫">极光</button>
+            <button class="th" data-t="rose" style="--a:#3d1b35;--b:#f2c9a0" title="玫瑰">玫瑰</button>
+            <button class="th" data-t="snow" style="--a:#162b48;--b:#cfe3f5" title="初雪">初雪</button>
+            <button class="th" data-t="galaxy" style="--a:#2b1a52;--b:#d7b6f5" title="银河">银河</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>你们的照片 <small id="photoNeed"></small></h3>
+      <div class="drop" id="drop">
+        <div class="drop-in"><div class="droplet">✧</div><b>点这里，或把照片拖进来</b>
+        <span>jpg / png / webp / gif · 单张不超过 8 MB · 最多 12 张</span></div>
+        <input type="file" id="fileIn" accept="image/*" multiple hidden>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
+    <div class="card">
+      <h3>想说的话 <small>每一页会配一句，最后还会汇成一封手写信</small></h3>
+      <div id="msgList"></div>
+      <button class="btn ghost" id="addMsg">＋ 再加一句</button>
+    </div>
+
+    <div class="pfoot"><button class="btn ghost" id="backStep1">← 回去换特效</button>
+      <button class="btn solid big" id="toStep3">生成预览 <span>→</span></button></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="panel hidden" id="export">
+    <div class="phead"><span class="no">03</span><h2>让它，去到 TA 手里</h2>
+      <p>先看一眼成品，再轻轻看一眼星光赞助，这封信就免费属于你们了。</p></div>
+    <div class="card">
+      <h3>实时预览 <small>手机与电脑都是同一封信</small></h3>
+      <div class="pvbar"><button class="btn ghost tiny on pvbtn" data-w="phone">手机</button>
+        <button class="btn ghost tiny pvbtn" data-w="desktop">电脑</button>
+        <span class="gap"></span><button class="btn ghost tiny" id="reloadPv">刷新</button></div>
+      <div class="pvwrap"><div class="pvframe" id="pvframe"><iframe id="pvIframe" src="about:blank"></iframe></div></div>
+    </div>
+
+    <div class="card adcard" id="adCard">
+      <h3>看一眼星光，这一页就免费</h3>
+      <p class="hint">星笺不收费。我们用一点点广告位，替服务器和这一夜的星光买单。</p>
+      <div id="adSlot" class="adslot"></div>
+      <div class="adwait" id="adWait">请稍候 <b id="cd">5</b> 秒，让赞助也亮一下 ✦</div>
+      <button class="btn solid big" id="publishBtn" disabled>免 费 发 布 并 生 成 链 接</button>
+    </div>
+
+    <div class="card hidden" id="doneCard">
+      <div class="doneheart">♥</div>
+      <h3>它已经发光了</h3>
+      <p class="hint">把这个链接发给 TA，或留着以后一起再看一遍。</p>
+      <div class="linkbox"><input id="shareUrl" readonly><button class="btn solid" id="copyBtn">复制链接</button></div>
+      <div class="donebtns"><button class="btn ghost" id="openBtn">打开看看</button>
+        <button class="btn ghost" id="againBtn">再写一封</button></div>
+    </div>
+    <div class="pfoot"><button class="btn ghost" id="backStep2">← 回去改一改</button></div>
+  </section>
+
+  <section class="panel hidden" id="mine">
+    <div class="phead"><span class="no">✦</span><h2>我写过的信</h2><p>每一封都还亮着。</p></div>
+    <div id="myList" class="mylist"></div>
+  </section>
+</main>
+
+<footer>
+  <div>✦ &nbsp; 星笺 · STARLIT &nbsp; ✦</div>
+  <p>愿所有说不出口的话，都有一片愿意替它发光的星空。</p>
+  <p class="tiny">开源 · 免费 · 用一点广告位换一整夜的星光</p>
+</footer>
+
+<!-- 模态：特效全屏预览 -->
+<div class="modal" id="fxModal">
+  <div class="mtop"><b id="mId"></b><span id="mName"></span><span class="gap"></span>
+    <button class="btn ghost tiny" id="mPick">选用这一片</button>
+    <button class="btn ghost tiny" id="mClose">关闭 ✕</button></div>
+  <iframe id="mFrame" src="about:blank" allow="autoplay; fullscreen"></iframe>
+</div>
+<!-- 模态：AI 润色 -->
+<div class="modal small" id="aiModal">
+  <div class="mtop"><b>✦ 星光润色</b><span>挑一句最像你的</span><span class="gap"></span>
+    <button class="btn ghost tiny" id="aiClose">关闭 ✕</button></div>
+  <div class="ailist" id="aiList"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

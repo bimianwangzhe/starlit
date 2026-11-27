@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ brand }} · 一扇还没推开的门</title>
+<style>
+:root{--gold:#e9c98f;--dim:rgba(247,240,230,.55)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 80% at 50% -10%,#2a1c4d 0%,#120c26 45%,#080614 100%);
+ color:#f7f0e6;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ display:flex;align-items:center;justify-content:center;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.wrap{position:relative;z-index:2;width:min(92vw,420px);text-align:center;padding:20px}
+.ring{position:relative;width:132px;height:132px;margin:0 auto 34px}
+.ring i{position:absolute;inset:0;border:1px solid rgba(233,201,143,.35);border-radius:50%;
+ animation:spin 18s linear infinite}
+.ring i:nth-child(2){inset:14px;border-style:dashed;border-color:rgba(233,201,143,.22);animation-duration:26s;animation-direction:reverse}
+.ring i:nth-child(3){inset:32px;border-color:rgba(255,214,229,.18);animation-duration:34s}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font-family:"Songti SC","STSong",serif;font-size:38px;color:var(--gold);font-weight:400;
+ text-shadow:0 0 26px rgba(233,201,143,.55);animation:breathe 3.4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{opacity:.62;text-shadow:0 0 40px rgba(233,201,143,.8)}}
+h1{font-family:"Songti SC","STSong",serif;font-weight:400;font-size:26px;letter-spacing:.22em;margin:0 0 14px}
+p{font-size:13px;line-height:2;color:var(--dim);letter-spacing:.1em;margin:0 0 30px}
+.field{position:relative;margin:0 auto 16px;width:min(100%,300px)}
+input{width:100%;background:rgba(255,255,255,.045);border:1px solid rgba(233,201,143,.28);
+ border-radius:30px;padding:15px 20px;color:#f7f0e6;font-size:16px;letter-spacing:.3em;
+ text-align:center;outline:none;transition:.35s;font-family:inherit}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(233,201,143,.09);background:rgba(255,255,255,.07)}
+input::placeholder{letter-spacing:.12em;font-size:13px;color:rgba(247,240,230,.32)}
+button{width:min(100%,300px);border:0;border-radius:30px;padding:15px;cursor:pointer;
+ background:linear-gradient(180deg,#f6dfae,#d8b079);color:#2a1c12;font-size:14px;
+ letter-spacing:.28em;font-weight:600;font-family:inherit;transition:.3s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(233,201,143,.22)}
+.msg{min-height:20px;font-size:12px;color:#ffb8c6;letter-spacing:.08em;margin-top:16px}
+.foot{position:fixed;bottom:24px;left:0;right:0;text-align:center;font-size:11px;
+ color:rgba(247,240,230,.28);letter-spacing:.24em;z-index:2}
+.shake{animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="wrap">
+  <div class="ring"><i></i><i></i><i></i><b>✦</b></div>
+  <h1>星 笺</h1>
+  <p>这里还关着一整片没点亮的星光。<br>若你知道那句暗号，就轻轻推门进来。</p>
+  <div class="field"><input id="pw" type="password" inputmode="text" autocomplete="off"
+     placeholder="请写下，那句只属于你们的暗号"></div>
+  <button id="go">推 门 进 去</button>
+  <div class="msg" id="msg"></div>
+</div>
+<div class="foot">{{ brand }} · STARLIT</div>
+<script>
+(function(){
+  var c=document.getElementById('sky'),x=c.getContext('2d'),W,H,pts=[];
+  function size(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;
+    x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=innerWidth;H=innerHeight;
+    pts=[];for(var i=0;i<110;i++)pts.push({x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*1.5+.3,s:Math.random()*.28+.08,a:Math.random()*6.28});}
+  size();addEventListener('resize',size);
+  (function loop(){x.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){var p=pts[i];p.y+=p.s;p.a+=.012;if(p.y>H+4)p.y=-4;
+      var al=.25+.45*(.5+.5*Math.sin(p.a));
+      x.beginPath();x.arc(p.x+Math.sin(p.a)*7,p.y,p.r,0,6.29);
+      x.fillStyle='rgba(233,201,143,'+al.toFixed(2)+')';x.fill();}
+    requestAnimationFrame(loop)})();
+  var pw=document.getElementById('pw'),go=document.getElementById('go'),msg=document.getElementById('msg');
+  function submit(){
+    if(!pw.value){msg.textContent='还没有写下暗号呢';return;}
+    fetch('/api/gate',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({password:pw.value})}).then(function(r){return r.json()}).then(function(j){
+        if(j.ok){location.reload();}
+        else{msg.textContent=j.msg||'再想想';pw.classList.add('shake');
+          setTimeout(function(){pw.classList.remove('shake')},460);}
+      }).catch(function(){msg.textContent='星光走神了，再试一次'});
+  }
+  go.onclick=submit;pw.addEventListener('keydown',function(e){if(e.key==='Enter')submit()});
+  pw.focus();
+})();
+</script>
+</body>
+</html>

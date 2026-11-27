@@ -1,0 +1,83 @@
+import pygame
+import random
+import math
+
+pygame.init()
+W, H = 800, 800
+screen = pygame.display.set_mode((W, H))
+pygame.display.set_caption("星空生日蛋糕")
+clock = pygame.time.Clock()
+
+# 颜色
+BLACK = (0,0,0)
+WHITE = (255,255,255)
+YELLOW = (255,220,80)
+ORANGE = (255,140,60)
+COLORS = [(255,200,50),(255,80,80),(80,180,255),(220,80,255),(80,255,150)]
+
+# 星星粒子类
+class Star:
+    def __init__(self):
+        self.x = random.randint(0,W)
+        self.y = random.randint(0,H)
+        self.vx = random.uniform(-0.6,0.6)
+        self.vy = random.uniform(-0.6,0.6)
+        self.r = random.randint(1,4)
+        self.c = random.choice(COLORS)
+        self.life = random.randint(80,200)
+    def update(self):
+        self.x += self.vx
+        self.y += self.vy
+        self.life -=1
+        if self.life <=0 or self.x<0 or self.x>W or self.y<0 or self.y>H:
+            self.__init__()
+    def draw(self):
+        pygame.draw.circle(screen, self.c, (int(self.x),int(self.y)), self.r)
+
+stars = [Star() for _ in range(120)]
+
+# 蜡烛晃动偏移
+t = 0
+run = True
+while run:
+    screen.fill(BLACK)
+    t += 0.08
+
+    for s in stars:
+        s.update()
+        s.draw()
+
+    # 蛋糕底座
+    pygame.draw.ellipse(screen, (60,40,90), (220,580,360,110))
+    # 蛋糕主体
+    cake_rect = pygame.Rect(240,360,320,220)
+    pygame.draw.rect(screen, (20,10,40), cake_rect, border_radius=25)
+    # 蛋糕彩色光斑
+    for _ in range(35):
+        sx = random.randint(245,555)
+        sy = random.randint(365,565)
+        sr = random.randint(4,16)
+        sc = random.choice(COLORS)
+        pygame.draw.circle(screen, sc, (sx,sy), sr)
+
+    # 蜡烛
+    cx, cy = W//2, 310
+    pygame.draw.rect(screen, (220,180,100), (cx-7, cy, 14, 75))
+    # 晃动火焰
+    flame_x = cx + math.sin(t*3)*3
+    flame_y = cy - 12 + math.sin(t*5)*2
+    pygame.draw.circle(screen, YELLOW, (flame_x, flame_y), 14)
+    pygame.draw.circle(screen, ORANGE, (flame_x, flame_y), 8)
+
+    # 文字
+    font = pygame.font.SysFont("simhei",32)
+    text = font.render("happy birthday", True, WHITE)
+    screen.blit(text, (300,480))
+
+    for e in pygame.event.get():
+        if e.type == pygame.QUIT:
+            run = False
+    pygame.display.flip()
+    clock.tick(30)
+
+pygame.quit()

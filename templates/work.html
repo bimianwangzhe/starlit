@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ brand }} · 写给你的星笺</title>
+<meta name="theme-color" content="#0b0818">
+<style>
+:root{--bg1:#231a45;--bg2:#0b0818;--gold:#e9c98f;--soft:#ffd9e6;--line:rgba(233,201,143,.22);--txt:#f8f1e8;--dim:rgba(248,241,232,.6)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--txt);background:var(--bg2);
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.bg{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(110% 70% at 50% -10%,var(--bg1),transparent 62%),
+ radial-gradient(80% 50% at 10% 100%,rgba(120,80,160,.18),transparent 70%),var(--bg2)}
+main{position:relative;z-index:1}
+section{position:relative;min-height:100svh;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;padding:78px 22px;text-align:center}
+section>*{min-width:0;max-width:100%}
+.eyebrow{font-size:11px;letter-spacing:.26em;color:var(--gold);opacity:.8;margin-bottom:24px;
+ max-width:100%;overflow-wrap:anywhere;line-height:1.9}
+h1,h2{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-weight:400;letter-spacing:.07em;margin:0;
+ max-width:100%;overflow-wrap:break-word;word-break:break-word;line-height:1.7}
+.cover h1{font-size:clamp(30px,8vw,62px);text-shadow:0 0 46px rgba(233,201,143,.32)}
+.cover .to{font-size:clamp(17px,4.4vw,26px);color:var(--soft);letter-spacing:.14em;margin:28px 0 12px}
+.cover .sub{font-size:13px;color:var(--dim);letter-spacing:.08em;line-height:2.2;
+ max-width:min(26em,88%);margin-left:auto;margin-right:auto;overflow-wrap:anywhere}
+.stars{font-size:22px;color:var(--gold);letter-spacing:.5em;margin:30px 0;opacity:.75;
+ max-width:100%;overflow-wrap:anywhere;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.28}}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);background:rgba(233,201,143,.07);
+ border-radius:34px;padding:14px 40px;font-size:13px;letter-spacing:.26em;cursor:pointer;
+ font-family:inherit;transition:.35s;margin-top:32px}
+.btn:hover{background:rgba(233,201,143,.18);transform:translateY(-2px);box-shadow:0 12px 34px rgba(233,201,143,.18)}
+.btn.solid{background:linear-gradient(180deg,#f4dcae,#d7ae78);color:#2a1c12;border:0;font-weight:600}
+.scrollhint{position:absolute;bottom:26px;font-size:11px;color:var(--dim);letter-spacing:.3em;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px);opacity:.5}}
+/* 特效章节 */
+.fxlayer{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;overflow:hidden;
+ -webkit-mask-image:radial-gradient(80% 70% at 50% 45%,#000 35%,transparent 100%);
+ mask-image:radial-gradient(80% 70% at 50% 45%,#000 35%,transparent 100%)}
+.fxlayer iframe{width:100%;height:100%;border:0;transform:scale(1.18);background:transparent}
+.veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:radial-gradient(70% 60% at 50% 50%,rgba(9,6,20,.66),rgba(9,6,20,.28) 70%,rgba(9,6,20,.5))}
+.inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%}
+.chap{font-size:11px;letter-spacing:.42em;color:var(--gold);opacity:.82;margin-bottom:22px}
+.polaroid{background:#fbf6ee;padding:11px 11px 40px;border-radius:3px;
+ box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);
+ max-width:min(76vw,340px);transform:rotate(-3deg);animation:float 6s ease-in-out infinite}
+.polaroid.right{transform:rotate(3deg);animation-delay:-3s}
+.polaroid img{display:block;width:100%;max-height:52svh;object-fit:cover;border-radius:1px}
+.polaroid span{display:block;margin-top:13px;color:#6a5a4a;font-size:12px;letter-spacing:.16em;
+ font-family:"Songti SC",serif}
+@keyframes float{50%{transform:translateY(-11px) rotate(-1.5deg)}}
+.words{margin:34px auto 0;max-width:min(88vw,600px);min-height:3.6em;
+ font-family:"Songti SC","STSong",serif;font-size:clamp(17px,4.3vw,25px);
+ line-height:2;letter-spacing:.1em;color:#fff6ea;text-shadow:0 2px 22px rgba(0,0,0,.6)}
+.words .cursor{color:var(--gold);animation:blink .8s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.cat{font-size:10px;letter-spacing:.3em;color:var(--dim);margin-top:22px}
+/* 照片长廊 */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:16px;
+ width:min(92vw,940px);margin-top:34px}
+.gallery figure{margin:0;background:#fbf6ee;padding:8px 8px 24px;border-radius:2px;
+ box-shadow:0 16px 40px rgba(0,0,0,.45);transition:.45s;transform:rotate(var(--r,0deg))}
+.gallery figure:hover{transform:rotate(0deg) translateY(-9px) scale(1.04);z-index:3}
+.gallery img{width:100%;height:120px;object-fit:cover;display:block}
+.gallery figcaption{font-size:10px;color:#7a6856;margin-top:8px;letter-spacing:.1em}
+/* 信 */
+.letter{width:min(90vw,640px);background:linear-gradient(180deg,rgba(255,248,238,.97),rgba(247,236,222,.94));
+ color:#4a382b;border-radius:6px;padding:clamp(28px,7vw,58px);text-align:left;
+ box-shadow:0 30px 90px rgba(0,0,0,.55);position:relative}
+.letter:before{content:'';position:absolute;inset:10px;border:1px solid rgba(160,120,80,.25);pointer-events:none}
+.letter h2{color:#8a6440;font-size:20px;margin-bottom:26px;letter-spacing:.24em}
+.letter p{font-family:"Songti SC","STSong",serif;font-size:clamp(15px,3.8vw,18px);
+ line-height:2.35;letter-spacing:.06em;margin:0 0 20px;white-space:pre-wrap}
+.letter .sign{text-align:right;margin-top:34px;color:#8a6440;font-size:15px;letter-spacing:.14em}
+/* 终章 */
+.finale .heart{font-size:clamp(46px,13vw,90px);color:var(--soft);
+ text-shadow:0 0 50px rgba(255,180,205,.5);animation:beat 2.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}18%{transform:scale(1.12)}36%{transform:scale(1)}54%{transform:scale(1.08)}}
+.finale h2{font-size:clamp(24px,6vw,40px);margin:26px 0 14px}
+.finale .from{font-size:15px;color:var(--soft);letter-spacing:.26em;margin:14px 0 6px}
+.finale .date{font-size:12px;color:var(--dim);letter-spacing:.24em}
+/* 广告 */
+.ad{margin:40px auto 0;width:min(90vw,560px);border:1px dashed rgba(233,201,143,.28);
+ border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.025);text-align:center}
+.ad .lab{font-size:10px;letter-spacing:.34em;color:var(--dim);margin-bottom:12px}
+.ad a{color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:.1em}
+.ad img{max-width:100%;max-height:110px;border-radius:8px;display:block;margin:0 auto 10px}
+.ad .desc{font-size:11px;color:var(--dim);line-height:1.8;margin-top:8px}
+/* 悬浮控件 */
+.tools{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;gap:9px}
+.tools button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+ background:rgba(18,12,38,.72);backdrop-filter:blur(10px);color:var(--gold);font-size:16px;cursor:pointer}
+.tools button.off{opacity:.45}
+.previewbar{position:fixed;top:0;left:0;right:0;z-index:30;text-align:center;
+ background:rgba(233,201,143,.92);color:#2a1c12;font-size:11px;letter-spacing:.24em;padding:8px}
+.viewcount{font-size:11px;color:var(--dim);letter-spacing:.2em;margin-top:22px}
+@media(max-width:640px){section{padding:64px 16px}.gallery{grid-template-columns:repeat(2,1fr);gap:11px}
+ .polaroid{max-width:70vw}.words{min-height:4.4em;font-size:clamp(16px,4.1vw,20px);letter-spacing:.05em}
+ .eyebrow{font-size:9px;letter-spacing:.16em}
+ .cover h1{font-size:clamp(22px,5.4vw,28px);letter-spacing:0;line-height:1.8;
+   max-width:84%;margin-left:auto;margin-right:auto;word-break:break-all;overflow-wrap:anywhere}
+ .cover .to{letter-spacing:.1em;font-size:17px}
+ .cover .sub{font-size:12px;letter-spacing:.02em;line-height:2.1}
+ .stars{font-size:17px;letter-spacing:.3em}
+ .finale h2{font-size:clamp(21px,5.4vw,28px);letter-spacing:.06em}
+ .chap,.cat,.viewcount,.scrollhint,.ad .lab{letter-spacing:.14em}}
+</style>
+</head>
+<body>
+<div class="bg"></div><canvas id="sky"></canvas>
+{% if preview %}<div class="previewbar">预 览 模 式 · 还没有正式发布</div>{% endif %}
+<main id="main"></main>
+<template id="adTpl">
+{% if ad.mode == 'sponsor' %}
+  <div class="lab">✦ &nbsp; 星 光 赞 助 &nbsp; ✦</div>
+  {% if ad.sponsor.link %}<a href="{{ ad.sponsor.link }}" target="_blank" rel="noopener nofollow">{% endif %}
+  {% if ad.sponsor.image %}<img src="{{ ad.sponsor.image }}" alt="赞助">{% endif %}
+  <div style="color:var(--gold);font-size:14px;letter-spacing:.14em">{{ ad.sponsor.title }}</div>
+  {% if ad.sponsor.link %}</a>{% endif %}
+  <div class="desc">{{ ad.sponsor.desc }}</div>
+{% elif ad.mode == 'adsense' %}
+  <div class="lab">✦ &nbsp; 广 告 &nbsp; ✦</div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="{{ ad.adsense_client }}"
+       data-ad-slot="{{ ad.adsense_slot }}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+{% elif ad.mode == 'custom' %}
+  <div class="lab">✦ &nbsp; 广 告 &nbsp; ✦</div>{{ ad.custom_html|safe }}
+{% endif %}
+</template>
+<div class="tools">
+  <button id="musicBtn" class="off" title="八音盒">♪</button>
+  <button id="topBtn" title="回到开头">↑</button>
+</div>
+<script type="application/json" id="payload">{{ payload|safe }}</script>
+<script>
+(function(){
+  var D=JSON.parse(document.getElementById('payload').textContent);
+  var THEMES={
+    aurora:{bg1:'#231a45',bg2:'#0b0818',gold:'#e9c98f',soft:'#ffd9e6'},
+    rose:{bg1:'#3d1b35',bg2:'#170a16',gold:'#f2c9a0',soft:'#ffc0d4'},
+    snow:{bg1:'#162b48',bg2:'#080e1c',gold:'#cfe3f5',soft:'#e7f2ff'},
+    galaxy:{bg1:'#2b1a52',bg2:'#08061a',gold:'#d7b6f5',soft:'#ffc7ef'}
+  };
+  var t=THEMES[D.theme]||THEMES.aurora,r=document.documentElement.style;
+  r.setProperty('--bg1',t.bg1);r.setProperty('--bg2',t.bg2);
+  r.setProperty('--gold',t.gold);r.setProperty('--soft',t.soft);
+  document.title='✦ '+D.title+' · '+D.to;
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+  var M=D.messages||[],P=D.photos||[],E=D.effects||[];
+  if(!M.length)M=['遇见你之后，连寻常的日子都开始发光。'];
+  var H='';
+  // 封面
+  H+='<section class="cover"><div class="eyebrow">A L E T T E R &nbsp; F R O M &nbsp; T H E &nbsp; S T A R S</div>'+
+     '<div class="stars">✦ &nbsp; ✧ &nbsp; ✦</div>'+
+     '<h1>'+esc(D.title)+'</h1>'+
+     '<div class="to">致 &nbsp;'+esc(D.to)+'</div>'+
+     '<div class="sub">'+esc(M[0])+'</div>'+
+     '<button class="btn" id="openBtn">拆 开 这 封 信</button>'+
+     '<div class="scrollhint">向 上 滑 · 慢 慢 看</div></section>';
+  // 每个特效一章
+  E.forEach(function(e,i){
+    var photo=P[i%Math.max(P.length,1)]||'';
+    var line=M[(i+1)%M.length]||M[0];
+    H+='<section class="stage" data-fx="'+esc(e.url)+'">'+
+       '<div class="fxlayer"></div><div class="veil"></div>'+
+       '<div class="inner"><div class="chap">第 '+(i+1)+' 页 &nbsp;·&nbsp; '+esc(e.cat)+'</div>'+
+       (photo?'<div class="polaroid'+(i%2?' right':'')+'"><img src="'+esc(photo)+'" alt="我们的照片">'+
+        '<span>'+esc(D.to)+' &amp; '+esc(D.from)+'</span></div>':'')+
+       '<div class="words type" data-text="'+esc(line)+'"></div>'+
+       '<div class="cat">'+esc(e.name)+'</div></div></section>';
+  });
+  // 照片长廊
+  if(P.length){
+    H+='<section class="gallerySec"><div class="eyebrow">A L L &nbsp; O U R &nbsp; D A Y S</div>'+
+       '<h2 style="font-size:clamp(22px,5.5vw,34px);letter-spacing:.2em">把日子，都摊开给你看</h2>'+
+       '<div class="gallery">';
+    P.forEach(function(p,i){H+='<figure style="--r:'+((i%5)-2)+'deg"><img src="'+esc(p)+'" alt="照片 '+(i+1)+'">'+
+      '<figcaption>第 '+(i+1)+' 张 · 我们的日常</figcaption></figure>';});
+    H+='</div></section>';
+  }
+  // 手写信
+  H+='<section class="letterSec"><div class="eyebrow">W O R D S &nbsp; I &nbsp; K E P T</div>'+
+     '<div class="letter reveal"><h2>写给你的话</h2>';
+  M.forEach(function(m){H+='<p>'+esc(m)+'</p>';});
+  H+='<div class="sign">—— '+esc(D.from)+' &nbsp;·&nbsp; '+esc(D.created)+'</div></div></section>';
+  // 终章 + 广告
+  var adTpl=document.getElementById('adTpl');
+  var ad=adTpl?adTpl.innerHTML.trim():'';
+  H+='<section class="finale"><div class="heart">♥</div>'+
+     '<h2>往后每一个冬天，<br>都想和你一起过</h2>'+
+     '<div class="from">'+esc(D.from)+' &nbsp; 写给 &nbsp; '+esc(D.to)+'</div>'+
+     '<div class="date">'+esc(D.created)+'</div>'+
+     (ad?'<div class="ad">'+ad+'</div>':'')+
+     '<div class="viewcount">这封信，已经被打开 '+(D.views||1)+' 次</div>'+
+     '<button class="btn solid" id="againBtn">再 看 一 遍</button></section>';
+  document.getElementById('main').innerHTML=H;
+
+  // 星空 / 飘雪
+  var c=document.getElementById('sky'),x=c.getContext('2d'),W,Hh,pts=[];
+  function size(){var d=devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;
+    x.setTransform(d,0,0,d,0,0);W=innerWidth;Hh=innerHeight;pts=[];
+    for(var i=0;i<150;i++)pts.push({x:Math.random()*W,y:Math.random()*Hh,
+      r:Math.random()*1.6+.25,s:Math.random()*.35+.07,a:Math.random()*6.28});}
+  size();addEventListener('resize',size);
+  (function loop(){x.clearRect(0,0,W,Hh);
+    for(var i=0;i<pts.length;i++){var p=pts[i];p.y+=p.s;p.a+=.01;if(p.y>Hh+5)p.y=-5;
+      x.beginPath();x.arc(p.x+Math.sin(p.a)*9,p.y,p.r,0,6.29);
+      x.fillStyle='rgba(233,201,143,'+(.2+.45*(.5+.5*Math.sin(p.a))).toFixed(2)+')';x.fill();}
+    requestAnimationFrame(loop)})();
+
+  // 进入视口：打字机 + 显现
+  var typed=new WeakSet();
+  function typeIt(el){
+    if(typed.has(el))return;typed.add(el);
+    var s=el.getAttribute('data-text')||'',i=0;
+    el.innerHTML='<span class="cursor">|</span>';
+    var timer=setInterval(function(){
+      i++;el.innerHTML=esc(s.slice(0,i))+'<span class="cursor">|</span>';
+      if(i>=s.length){clearInterval(timer);el.innerHTML=esc(s);}
+    },68);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    e.target.classList.add('in');
+    var t=e.target.querySelector('.type');if(t)typeIt(t);
+    e.target.querySelectorAll('.reveal').forEach(function(r){r.style.opacity=1;r.style.transform='none';});
+  })},{threshold:.35});
+  document.querySelectorAll('section').forEach(function(s){io.observe(s);});
+  document.querySelectorAll('.reveal').forEach(function(r){
+    r.style.opacity=0;r.style.transform='translateY(26px)';r.style.transition='.9s ease'});
+
+  // 特效背景：只让可见章节加载，最多同时 2 个，避免手机卡顿
+  var live=[];
+  var fio=new IntersectionObserver(function(es){es.forEach(function(e){
+    var sec=e.target,box=sec.querySelector('.fxlayer'),url=sec.getAttribute('data-fx');
+    if(!box||!url)return;
+    if(e.isIntersecting){
+      if(!box.querySelector('iframe')){
+        var f=document.createElement('iframe');f.src=url;f.setAttribute('allow','autoplay');
+        f.setAttribute('loading','lazy');f.setAttribute('tabindex','-1');box.appendChild(f);
+        live.push(box);
+        while(live.length>2){var old=live.shift();if(old!==box)old.innerHTML='';}
+      }
+    }else{
+      var v=box.querySelector('iframe');
+      if(v&&live.length>1){v.remove();live=live.filter(function(z){return z!==box});}
+    }
+  })},{threshold:.45});
+  document.querySelectorAll('.stage').forEach(function(s){fio.observe(s)});
+
+  document.getElementById('openBtn').onclick=function(){
+    document.querySelectorAll('section')[1].scrollIntoView({behavior:'smooth'});};
+  document.getElementById('againBtn').onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+  document.getElementById('topBtn').onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+
+  // 八音盒（Web Audio 现场生成，无需音频文件）
+  var actx=null,timer=null,playing=false;
+  var notes=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,493.88,523.25,659.25,587.33];
+  function beep(){
+    if(!actx)return;var t=actx.currentTime;
+    var n=notes[Math.floor(Math.random()*notes.length)];
+    var o=actx.createOscillator(),g=actx.createGain();
+    o.type='sine';o.frequency.value=n;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.075,t+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,t+1.5);
+    o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+1.6);
+  }
+  document.getElementById('musicBtn').onclick=function(){
+    var b=this;
+    if(playing){clearInterval(timer);playing=false;b.classList.add('off');return;}
+    try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+      if(actx.state==='suspended')actx.resume();
+      beep();timer=setInterval(beep,760);playing=true;b.classList.remove('off');
+    }catch(e){}
+  };
+  {% if ad.mode == 'adsense' %}
+  try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+  {% endif %}
+})();
+</script>
+</body>
+</html>
